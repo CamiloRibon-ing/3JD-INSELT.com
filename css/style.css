@@ -1,0 +1,545 @@
+
+body{
+
+   background-color: oklch(0.951 0.026 236.824);
+}
+/* ===== NAVBAR ===== */
+.navbar {
+  background: #0A2342;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  border-radius: 30px;
+}
+.logo { max-height: 100px; }
+.brand img.logo {
+  max-height: 150px;
+  object-fit: contain;
+  border-radius: 6px;
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+}
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+.nav-links a:hover {
+  background: #F5A623;
+  color: #0A2342;
+}
+.menu-toggle {
+  display: none;
+  font-size: 1.6rem;
+  background: none;
+  border: none;
+  color: #fff;
+  cursor: pointer;
+}
+@media (max-width: 768px) {
+  .menu-toggle { display: block; }
+  .nav-links {
+    position: absolute;
+    top: 60px; right: 1rem;
+    flex-direction: column;
+    background: #0A2342;
+    padding: 1rem;
+    border-radius: 8px;
+    display: none;
+  }
+  .nav-links.active { display: flex; }
+}
+
+
+
+
+/* ===== HERO ===== */
+.hero {
+  position: relative;
+  height: 100vh; /* ocupa toda la altura de la pantalla */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-align: center;
+  overflow: hidden;
+  padding: 20px;
+}
+
+/* Video de fondo */
+.hero-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* recorta sin deformar */
+  z-index: -2;
+}
+
+/* Capa oscura encima del video */
+.hero .overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 35, 66, 0.7); /* azul oscuro semitransparente */
+  z-index: -1;
+}
+
+/* Contenido encima */
+.hero-content {
+  max-width: 800px;
+  padding: 2rem;
+  animation: fadeInUp 1s ease-out;
+}
+
+.hero-content h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: #F5A623; /* acento naranja */
+}
+
+.hero-content p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+/* Botón */
+.hero-content .btn {
+  background: #F5A623;
+  color: #0A2342;
+  padding: 0.8rem 1.6rem;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.hero-content .btn:hover {
+  background: #fff;
+  color: #0A2342;
+}
+
+/* Animación */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== SECCIONES ===== */
+section { padding: 4rem 2rem; text-align: center; }
+.grid-2, .grid-3 {
+  display: grid;
+  gap: 1.5rem;
+}
+.grid-2 { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+.grid-3 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.card {
+  background: #fff;
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  transition: transform 0.3s;
+}
+.card:hover { transform: translateY(-6px); }
+.card h3 { color: #0A2342; margin: 1rem 0; }
+
+
+
+
+
+/* Sección Misión y Visión con imagen o color */
+#mision {
+  background: linear-gradient(135deg, oklch(0.623 0.214 259.815)), oklch(0.707 0.165 254.624);
+   padding: 4rem 2rem;       
+  color: #0A2342;
+}
+
+#mision h2 {
+   text-align: center;
+  color: #F5A623;
+  margin-bottom: 2rem;
+  background: #F5A623;
+  color: #0A2342;
+  font-weight: bold;
+  border: none;
+  padding: 0.9rem;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+#mision .grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+
+#mision h3 {
+  color: #0A2342; /* azul del logo para contraste */
+}
+
+#mision p {
+  line-height: 1.6;
+}
+
+#mision {
+
+background: url("/recursos/misionvision.jpg") center/cover no-repeat;
+  padding: 5rem 2rem;
+  color: #0A2342;
+  text-align: center;
+  position: relative;
+
+
+}
+
+
+
+#servicios {
+  background: linear-gradient(180deg, #f9f9f9, #e6f7ff); /* gris → celeste claro */
+  padding: 4rem 2rem;
+}
+
+#servicios h2 {
+  text-align: center;
+  color: #0A2342;
+  margin-bottom: 2rem;
+  background: #F5A623;
+  color: #0A2342;
+  font-weight: bold;
+  border: none;
+  padding: 0.9rem;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+#servicios .grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
+#servicios .card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  text-align: center;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+#servicios .card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* ===== CONTACTO ===== */
+#contacto {
+  background: url("/recursos/ofiinteligen2.jpg") center/cover no-repeat;
+  padding: 5rem 2rem;
+  color: #fff;
+  text-align: center;
+  position: relative;
+}
+#contacto::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 35, 66, 0.7);
+  z-index: 0; /* capa de fondo */
+}
+
+/* Aseguramos que el contenido esté arriba */
+#contacto h2, 
+#contacto p, 
+.contact-form, 
+.whatsapp-btn {
+  position: relative;
+  z-index: 1;
+}
+/* ===== FORMULARIO MODERNO ASIMÉTRICO ===== */
+.contact-form {
+  position: relative;
+  z-index: 1;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  border-radius: 40px 12px 50px 18px; /* Bordes asimétricos */
+  padding: 2.5rem 2rem;
+  max-width: 600px;
+  margin: 3rem auto;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+
+  /* Animación de entrada */
+  transform: translateY(40px);
+  opacity: 0;
+  animation: slideUp 1s ease forwards;
+}
+
+/* Inputs con estilo moderno */
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 14px;
+  border: none;
+  background: rgba(255, 255, 255, 0.25);
+  color: #fff;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  background: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 10px rgba(245, 166, 35, 0.7); /* resalta con naranja */
+}
+
+/* Área de texto */
+.contact-form textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+/* Placeholder */
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* Botón */
+.contact-form button {
+  background: linear-gradient(135deg, #F5A623, #FFD65B);
+  color: #0A2342;
+  font-weight: bold;
+  border: none;
+  padding: 1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.contact-form button:hover {
+  background: #fff;
+  color: #0A2342;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* Animación de entrada */
+@keyframes slideUp {
+  from {
+    transform: translateY(60px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+
+/* Botón WhatsApp */
+.whatsapp-btn {
+  display: inline-block;
+  margin-top: 1.5rem;
+  background: #25D366;
+  color: #fff;
+  font-weight: bold;
+  padding: 0.9rem 1.5rem;
+  border-radius: 30px;
+  text-decoration: none;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+  transition: background 0.3s, transform 0.3s;
+}
+
+.whatsapp-btn:hover {
+  background: #1EBE5D;
+  transform: scale(1.05);
+}
+
+.whatsapp-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000; /* siempre encima */
+}
+
+
+/* ===== FOOTER ===== */
+footer {
+  background: #0A2342; /* azul marino del logo */
+  color: #fff;
+  text-align: center;
+  padding: 2rem 1rem;
+  position: relative;
+}
+
+footer .footer-logo {
+  max-width: 180px;
+  margin-bottom: 1rem;
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+footer p {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Línea decorativa */
+footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  height: 2px;
+  background: linear-gradient(90deg, #2ECC71, #F5A623); /* verde → amarillo */
+  border-radius: 2px;
+}
+
+/* Hover sutil si luego hay enlaces */
+footer a {
+  color: #F5A623;
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+footer a:hover {
+  color: #2ECC71;
+}
+
+
+/* ===== CARRUSEL DE MARCAS ===== */
+.brands-section {
+  padding: 4rem 2rem;
+  text-align: center;
+  background: #f9f9f9; /* fondo claro para resaltar logos */
+}
+
+.brands-section h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  
+}
+
+/* Contenedor del carrusel */
+.brands-carousel {
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+/* Pista de imágenes (se mueve horizontalmente) */
+.brand-track {
+  display: flex;
+  gap: 3rem;
+  animation: scroll 20s linear infinite; /* velocidad */
+  width: max-content;
+}
+
+.brand-track img {
+  height: 60px;
+ 
+  transition: transform 0.3s, filter 0.3s;
+}
+
+.brand-track img:hover {
+  transform: scale(1.1);
+  filter: grayscale(0%);
+}
+
+/* Animación infinita de scroll */
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.brands-section h2{
+background: #F5A623;
+  color: black;
+  font-weight: bold;
+  border: none;
+  padding: 0.9rem;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.3s;}
+
+
+
+
+  /* ===== PRELOADER ===== */
+#preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #ffffff; /* fondo blanco (puedes cambiarlo al verde o azul del logo) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: opacity 0.4s ease, visibility 0.4s;
+}
+
+#preloader .preloader-logo img {
+  width: 150px;
+  animation: pulse 3s infinite ease-in-out;
+}
+
+/* efecto respiración */
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.2); opacity: 0.6; }
+}
+
+/* ocultar el preloader */
+#preloader.hide {
+  opacity: 0;
+  visibility: hidden;
+}

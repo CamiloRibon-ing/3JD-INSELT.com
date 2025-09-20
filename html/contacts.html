@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contáctanos</title>
+   <link rel="icon" href="/recursos/WhatsApp Image 2025-08-31 at 8.30.00 PM.jpeg">
+  <link rel="stylesheet" href="/css/contacts.css">
+</head>
+<body>
+
+    
+<!-- ===== PRELOADER ===== -->
+<div id="preloader">
+  <div class="preloader-logo">
+    <img src="/recursos/logojdsinseltsassinfondo.png" alt="3JD-INSELT SAS Logo">
+  </div>
+</div>
+
+
+<header>
+        
+    <nav class="navbar">
+<a href="#inicio" class="brand">
+        <img src="/recursos/logojdsinseltsassinfondo.png" alt="Logo 3JD-INSELT SAS" class="logo">
+      </a>
+      <button class="menu-toggle" aria-expanded="false">☰</button>
+      <ul class="nav-links">
+        <li><a href="/index.html">Inicio</a></li>
+        <li><a href="/html/AboutUs.html">Quiénes somos</a></li>
+        <li><a href="/html/Servicios.html">Servicios</a></li>
+        <li><a href="/html/contacts.html">Contactanos</a></li>
+        <li><a href="/html/Proyects.html">Nuestros proyectos</a></li>
+      </ul>
+    </nav>
+</header>
+
+  <!-- Fondo con video -->
+  <div class="video-background">
+    <video autoplay muted loop playsinline>
+      <source src="/recursos/panelessolares.mp4" type="video/mp4">
+      Tu navegador no soporta videos.
+    </video>
+    <div class="overlay"></div>
+  </div>
+
+  <!-- Formulario -->
+  <div class="contact-container">
+    <h2>Contáctanos</h2>
+    <p>Déjanos tu mensaje y te responderemos lo antes posible 🚀</p>
+    
+    <form id="form-action" class="form-action">
+      <input type="text" name="nombre" placeholder="Dejanos tu nombre por favor" required>
+      <input type="email" name="email" placeholder="Esccribe tu correo" required>
+      <textarea name="mensaje" placeholder="Escribe tu mensaje aquí..." required></textarea>
+      <button type="submit">Enviar</button>
+    </form>
+
+    <div class="contact-options">
+      <a href="mailto:ingenieria.inselt@gmail.com" class="contact-btn email">Enviar correo</a>
+      <!-- <a href="https://wa.me/573001112233" target="_blank" class="contact-btn whatsapp">💬 WhatsApp</a> -->
+    </div>
+  </div>
+
+      
+  <!-- Botón flotante de WhatsApp
+  <a href="https://wa.me/573108400804?text=Hola,%20quisiera%20más%20información%20sobre%20sus%20servicios"
+   class="whatsapp-btn" target="_blank">
+   💬 Escríbenos por WhatsApp
+</a> -->
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <img src="/recursos/logojdsinseltsassinfondo.png" alt="Logo 3JD-INSELT SAS" class="footer-logo">
+     <p>"Algunos nacieron para construir un puente, otros para cruzar por el"</p>
+    <p>© 2025 3JD-INSELT SAS - Todos los derechos reservados</p>
+  </footer>
+  <script src="/js/contacts.js"></script>
+   <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <script>
+    (function () {
+      emailjs.init("pottjLgBxgFrjaR1Y"); // 👈 Reemplaza con tu Public Key (empieza con u_)
+    })();
+
+    document.getElementById("contact-form").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      emailjs.sendForm("service_t6ltd7g", "template_k4a81ng", this)
+        .then(function () {
+          alert("✅ Mensaje enviado con éxito");
+        }, function (error) {
+          console.error("Error:", error);
+          alert("❌ Error al enviar. Intenta de nuevo.");
+        });
+    });
+  </script>
+</body>
+</html>
