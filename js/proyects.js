@@ -2,10 +2,29 @@
 const toggle = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
 
-if (toggle) {
+if (toggle && navLinks) {
   toggle.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-    toggle.setAttribute('aria-expanded', navLinks.classList.contains('active'));
+    const isOpen = navLinks.classList.toggle('active');
+    toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    toggle.textContent = isOpen ? "✖" : "☰"; // cambia ícono
+  });
+
+  // cerrar menú al pulsar un link
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.textContent = "☰"; // vuelve a hamburguesa
+    });
+  });
+
+  // si cambia el tamaño a escritorio, reinicia el menú
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 768) {
+      navLinks.classList.remove('active');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.textContent = "☰";
+    }
   });
 }
 
@@ -36,31 +55,39 @@ document.addEventListener("DOMContentLoaded", () => {
   sections.forEach((section) => observer.observe(section));
 });
 
+
 // ===== FILTRO DE PROYECTOS =====
 document.addEventListener("DOMContentLoaded", () => {
   const filterBtns = document.querySelectorAll(".filter-btn");
   const projects = document.querySelectorAll(".project-card");
 
+  function filterProjects(category) {
+    projects.forEach((card) => {
+      if (category === "all" || card.dataset.category === category) {
+        card.style.display = "block";
+        requestAnimationFrame(() => {
+          card.classList.add("fade-in"); // solo animación, no bloqueo
+        });
+      } else {
+        card.style.display = "none";
+        card.classList.remove("fade-in");
+      }
+    });
+  }
+
+  // click en botones
   filterBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
-      // Quitar "active"
       filterBtns.forEach((b) => b.classList.remove("active"));
       btn.classList.add("active");
-
-      const category = btn.getAttribute("data-category");
-
-      projects.forEach((card) => {
-        if (category === "all" || card.dataset.category === category) {
-          card.style.display = "block";
-          setTimeout(() => card.classList.add("fade-in"), 100);
-        } else {
-          card.style.display = "none";
-          card.classList.remove("fade-in");
-        }
-      });
+      filterProjects(btn.getAttribute("data-category"));
     });
   });
+
+  // 🚀 cargar todos los proyectos inmediatamente
+  filterProjects("all");
 });
+
 
 // ===== RESPONSIVE: recalcular al cambiar tamaño =====
 window.addEventListener("resize", () => {

@@ -46,32 +46,101 @@ transition: all 0.6s ease-in-out;
   background: #F5A623;
   color: #0A2342;
 }
+/* ===== Botón Hamburguesa ===== */
 .menu-toggle {
-  display: none;
+  margin-left: auto; /* lo empuja a la derecha */
+  z-index: 1500;     /* siempre encima */
   background: none;
   border: none;
-  font-size: 1.5rem;
-  color: #fff;
+  font-size: 2rem;   /* más grande */
+  color: #fff;    /* amarillo para que contraste */
   cursor: pointer;
+  display: none;     /* 🔥 oculto por defecto en desktop */
 }
+
 @media (max-width: 768px) {
-  .menu-toggle { display: block; }
+  .menu-toggle {
+    display: block;  /* 🔥 visible solo en mobile */
+  }
+
   .nav-links {
     position: absolute;
-    top: 60px;
+    top: 70px;
     right: 1rem;
     flex-direction: column;
     background: #0A2342;
     padding: 1rem;
     border-radius: 8px;
     display: none;
+    width: 220px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.3);
   }
-  .nav-links.active { display: flex; }
+
+  .nav-links.active {
+    display: flex;
+  }
 }
 
 
+/* animación suave */
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
 
+/* ===== Botones de filtro ===== */
+.filter-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 2rem auto;
+  max-width: 900px;
+  padding: 0 1rem;
+}
+
+.filter-btn {
+  padding: 0.7rem 1.5rem;
+  border: 2px solid #F5A623;
+  border-radius: 25px;
+  background: transparent;
+  color: #0A2342;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 140px;
+  text-align: center;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: #F5A623;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 768px) {
+  .filter-buttons {
+    gap: 0.8rem;
+  }
+
+  .filter-btn {
+    flex: 1 1 45%; /* dos botones por fila */
+    min-width: auto;
+    font-size: 0.95rem;
+    padding: 0.6rem 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .filter-btn {
+    flex: 1 1 100%; /* un botón por fila en pantallas pequeñas */
+    font-size: 0.9rem;
+  }
+}
 
 
 
@@ -126,6 +195,19 @@ transition: all 0.6s ease-in-out;
 }
 
 /* ===== Card de proyecto ===== */
+
+
+.project-card {
+  opacity: 0;
+  transform: translateY(15px);
+  transition: all 0.4s ease;
+}
+
+.project-card.fade-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 .project-card {
   position: relative;
   overflow: hidden;
@@ -235,6 +317,31 @@ transition: all 0.6s ease-in-out;
     font-size: 1rem;
   }
 }
+
+
+@media (max-width: 768px) {
+  .service-info {
+    display: none; /* 🔥 ocultamos totalmente */
+    background: rgba(10,35,66,0.95);
+    color: #fff;
+    margin-top: 1rem;
+    padding: 1rem;
+    border-radius: 8px;
+  }
+
+  .service-card.active .service-info {
+    display: block; /* 🔥 solo se muestra cuando está activa */
+  }
+
+  .overlay { bottom: auto; }
+  .more-btn-wrapper {
+    position: relative;
+    transform: none;
+    left: auto;
+    margin-top: 0.5rem;
+  }
+}
+
 /* Botón WhatsApp */
 .whatsapp-btn {
   display: inline-block;
@@ -398,4 +505,25 @@ background: #F5A623;
   opacity: 0;
   visibility: hidden;
 }
+
+/* Botón Ver más */
+.service-card > .toggle-info {
+  display: block;
+  margin: 0.8rem auto;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 25px;
+  background: #F5A623;
+  color: #0A2342;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.service-card > .toggle-info:hover {
+  background: #fff;
+  color: #0A2342;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
 

@@ -2,23 +2,22 @@
 const toggle = document.querySelector('.menu-toggle');
 const navLinks = document.querySelector('.nav-links');
 
-if (toggle) {
+if (toggle && navLinks) {
   toggle.addEventListener('click', () => {
     navLinks.classList.toggle('active');
     toggle.setAttribute('aria-expanded', navLinks.classList.contains('active'));
   });
+
+  // ✅ Cerrar menú al hacer click en un link
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+      toggle.setAttribute('aria-expanded', 'false');
+    });
+  });
 }
 
-// ===== Scroll suave =====
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-  anchor.addEventListener('click', function(e) {
-    const target = document.querySelector(this.getAttribute('href'));
-    if (target) {
-      e.preventDefault();
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
-  });
-});
+
 
 // ===== Animación de entrada con Intersection Observer =====
 const faders = document.querySelectorAll('.fade-in');
